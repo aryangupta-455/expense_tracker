@@ -1,10 +1,21 @@
 import { useState } from 'react';
 export default function TransactionForm() {
 
-  const [state, setState] = useState();
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const [title, setTitle] = useState('');
+  const [amount, setAmount] = useState('');
+  const [type, setType] = useState('');
+  const [category, setCategory] = useState('');
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(title);
+    console.log(amount);
+    console.log(type);
+    console.log(category);
+    setTitle("");
+    setAmount("");
+    setType("");
+    setCategory("");
   }
 
   return (
@@ -17,16 +28,33 @@ export default function TransactionForm() {
 
               <form action="" onSubmit={handleSubmit}> 
                 <label htmlFor="title" className='form-label'>Title</label>
-                <input type="text" className='form-control' placeholder='Name of the transaction' />
+                <input type="text" id='title' placeholder='Name of the transaction' 
+                className='form-control' value = {title} required 
+                onChange={(e) => setTitle(e.target.value)}/>
 
                 <label htmlFor="amount" className="form-label">Amount</label>
-                <input type="number"  placeholder='Enter the amount' className='form-control'/>
+                <input type="number" id='amount' placeholder='Enter the amount' 
+                className='form-control' value = {amount} required 
+                onChange={(e) => setAmount(e.target.value)}/>
 
                 <label htmlFor="type" className="form-label">Type</label>
-                <input type="text"  placeholder='Enter the Type' className='form-control'/>
+                <select name="type" id='type' className='form-select' value = {type} onChange={(e) => setType(e.target.value)}>
+                  <option value="" disabled>Choose the Type</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
 
                 <label htmlFor="category" className="form-label">Category</label>
-                <input type="text"  placeholder='Enter the Category' className='form-control'/>
+                <select name = "category" id='category' className='form-select' value = {category} onChange={(e) => setCategory(e.target.value)}>
+                  <option value="">Choose the Category</option>
+                  <option value="Debt">Debt</option>
+                  <option value="Food">Food</option>
+                  <option value="bill">Bills</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="personal">SkinCare</option>
+                  <option value="Miscelenious">Miscelenious</option>
+                </select>
 
                 <button className='btn btn-primary' type='submit'>Add Transaction</button>
               </form>            
