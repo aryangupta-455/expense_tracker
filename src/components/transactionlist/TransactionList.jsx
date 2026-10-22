@@ -1,10 +1,10 @@
-export default function TransactionList({show}) {
-  console.log(show)
+export default function TransactionList({showList = []}) {
+  
   return (
     <div>
       <h4>Transaction List</h4>
         <ul>
-          {show.map((transaction) => (
+          {showList.map((transaction) => (
             <li key={transaction.id}>
              Title:{transaction.title}
             </li>

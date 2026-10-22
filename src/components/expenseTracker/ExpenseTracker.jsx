@@ -10,7 +10,7 @@ export default function ExpenseTracker() {
   return (
     <div>
       <TransactionForm onAdd = {addTransaction} />
-      <TransactionList show = {transactions} />
+      <TransactionList showList = {transactions} />
     </div>
   )
 }
