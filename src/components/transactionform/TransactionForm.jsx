@@ -1,5 +1,5 @@
 import { useState } from 'react';
-export default function TransactionForm() {
+export default function TransactionForm({onAdd}) {
 
   const [title, setTitle] = useState('');
   const [amount, setAmount] = useState('');
@@ -8,10 +8,13 @@ export default function TransactionForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const transaction = {id: Date.now(), title, type, category, amount};
     console.log(title);
     console.log(amount);
     console.log(type);
     console.log(category);
+
+    onAdd(transaction);
     setTitle("");
     setAmount("");
     setType("");
@@ -32,11 +35,6 @@ export default function TransactionForm() {
                 className='form-control' value = {title} required 
                 onChange={(e) => setTitle(e.target.value)}/>
 
-                <label htmlFor="amount" className="form-label">Amount</label>
-                <input type="number" id='amount' placeholder='Enter the amount' 
-                className='form-control' value = {amount} required 
-                onChange={(e) => setAmount(e.target.value)}/>
-
                 <label htmlFor="type" className="form-label">Type</label>
                 <select name="type" id='type' className='form-select' value = {type} onChange={(e) => setType(e.target.value)}>
                   <option value="" disabled>Choose the Type</option>
@@ -55,8 +53,13 @@ export default function TransactionForm() {
                   <option value="personal">SkinCare</option>
                   <option value="Miscelenious">Miscelenious</option>
                 </select>
+                
+                <label htmlFor="amount" className="form-label">Amount</label>
+                <input type="number" id='amount' placeholder='Enter the amount' 
+                className='form-control' value = {amount} required 
+                onChange={(e) => setAmount(e.target.value)}/>
 
-                <button className='btn btn-primary' type='submit'>Add Transaction</button>
+                <button className='btn btn-primary mt-2' type='submit'>Add Transaction</button>
               </form>            
             </div>
           </div>

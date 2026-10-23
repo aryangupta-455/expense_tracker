@@ -4,7 +4,7 @@ export default function TransactionList({showList = []}) {
   
   return (
     <div>
-      <div className="transction_list my-5">
+      <div className="transction_list mb-2 ms-2">
         <h2 className="my-1 rounded">Transaction List</h2>
             <div className="table-container">
               <table className="transaction-table rounded-1">
@@ -12,20 +12,20 @@ export default function TransactionList({showList = []}) {
                   <tr>
                     <th>Sr No. </th>
                     <th>Title</th>
-                    <th>Amount</th>
                     <th>Type</th>
                     <th>Category</th>
+                    <th>Amount</th>
                   </tr>
                 </thead>
 
                 <tbody>
-                  {showList.map((transaction , index) => (
-                    <tr key={transaction.id}>
+                  {showList.map((transactions , index) => (
+                    <tr key={transactions.id}>
                       <td>{index + 1}</td>
-                      <td>{transaction.title}</td>
-                      <td>{transaction.amount}</td>
-                      <td>{transaction.type}</td>
-                      <td>{transaction.category}</td>
+                      <td>{transactions.title}</td>
+                      <td>{transactions.type}</td>
+                      <td>{transactions.category}</td>
+                      <td>{transactions.amount}</td>
                     </tr>
                   ))}
                 </tbody>
