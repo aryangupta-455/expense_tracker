@@ -1,13 +1,14 @@
 import './Home.css'
+import { Link } from 'react-router-dom';
 
 export default function Home() {
   return (
      <div className="container py-5"> 
     <div className="p-5 mb-4 bg-light rounded-3"> 
       <div className="container-fluid py-3"> 
-          <h1 className="display-5 fw-bold">Employee Management System </h1>
+          <h1 className="display-5 fw-bold">Track your Expenses</h1>
           <p className="col-md-8 fs-5 text-secondary"> 
-            Manage Expenses on single place.
+            Track your spending, manage your transactions, and stay on top of your finances — all in one place.
           </p>
           
           <Link to="/transactionform" className="btn btn-primary  btn-lg me-3"> Add Transaction </Link>
@@ -41,9 +42,9 @@ export default function Home() {
       <div className="col-md-4"> 
         <div className="card card_home h-100 shadow-sm"> 
           <div className="card-body"> 
-            <h5 className="card-title">Help</h5> 
-            <p className="card-text text-secondary"> Get helps simplify employee management. </p> 
-            <Link to="/about" className="btn btn-outline-primary"> Learn More </Link> 
+            <h5 className="card-title">Summary</h5> 
+            <p className="card-text text-secondary"> Get summary of your transctions.</p> 
+            <Link to="/about" className="btn btn-outline-primary"> Summary </Link> 
           </div> 
         </div> 
       </div> 
