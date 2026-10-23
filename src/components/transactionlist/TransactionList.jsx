@@ -10,6 +10,7 @@ export default function TransactionList({showList = []}) {
               <table className="transaction-table rounded-1">
                 <thead>
                   <tr>
+                    <th>Sr No. </th>
                     <th>Title</th>
                     <th>Amount</th>
                     <th>Type</th>
@@ -28,11 +29,6 @@ export default function TransactionList({showList = []}) {
                     </tr>
                   ))}
                 </tbody>
-
-
-
-
-              
               </table>
             </div>
       </div>
