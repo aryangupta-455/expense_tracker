@@ -19,7 +19,7 @@ export default function RoutesPath() {
         <Route path = "/" element = {<Home />}/>
         <Route path = "/transactionform" element = {<TransactionForm onAdd={addTransaction} />}/>
         <Route path = "/transactionlist" element = {<TransactionList showList={transactions} />}/>
-        <Route path = "/summary" element = {<Summary />}/>
+        <Route path = "/summary" element = {<Summary showSummary = {transactions}/>}/>
         <Route path = "/help" element = {<Help />}/>
       </Routes>
     </div>
