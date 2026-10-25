@@ -1,5 +1,3 @@
-import React from 'react'
-
 export default function Summary({showSummary}) {
   const income_transactions = showSummary.filter((n) => n.type === "income");
 
