@@ -20,17 +20,18 @@ export default function Summary({showSummary}) {
       </div>
 
       <div className='card mx-auto my-1 p-1 ms-1'>
-        <p>Numebr of Income Transacitons: {income_transactions.length}</p>
+        <p>Number of Expenses Transactions: {income_transactions.length}</p>
         <p>Your Income: {total_income}</p>
       </div>
 
       <div className='card mx-auto my-1 p-1 ms-1'> 
-        <p>Numebr of Expenses Transacitons: {expense_transactions.length}</p>
+        <p>Number of Expenses Transactions: {expense_transactions.length}</p>
         <p>Your Expenses: {total_expense}</p>
       </div>
 
       <div className="card p-1 ms-1">
-        <p>Balance: {balance}</p>
+        <p step = "0.01">Balance: {balance}</p>
+        {balance < 0 && <p>You are spending more than you earn...</p>}
       </div>
     </div>
   )

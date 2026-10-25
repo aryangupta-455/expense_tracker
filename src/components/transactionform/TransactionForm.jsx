@@ -31,7 +31,7 @@
 
                 <form action="" onSubmit={handleSubmit}> 
                   <label htmlFor="title" className='form-label'>Title</label>
-                  <input type="text" id='title' placeholder='Name of the transaction' 
+                  <input type="text" id='title' placeholder='Title of the transaction' 
                   className='form-control' value = {title} required 
                   onChange={(e) => setTitle(e.target.value)}/>
 
@@ -57,7 +57,7 @@
                   
                   <label htmlFor="amount" className="form-label">Amount</label>
                   <input type="number" id='amount' placeholder='Enter the amount' 
-                  className='form-control' value = {amount} required 
+                  className='form-control' value = {amount} required min={0.01} step={0.01}
                   onChange={(e) => setAmount(e.target.value)}/>
 
                   <button className='btn btn-primary mt-2' type='submit'>Add Transaction</button>

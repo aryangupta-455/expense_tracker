@@ -1,7 +1,6 @@
 import './transactionList.css';
 
-export default function TransactionList({showList = []}) {
-  
+export default function TransactionList({showList = [] , onDeleteProp}) {
   return (
     <div>
       <div className="transction_list mb-2 ms-2">
@@ -15,6 +14,7 @@ export default function TransactionList({showList = []}) {
                     <th>Type</th>
                     <th>Category</th>
                     <th>Amount</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
 
@@ -26,6 +26,7 @@ export default function TransactionList({showList = []}) {
                       <td>{transactions.type}</td>
                       <td>{transactions.category}</td>
                       <td>{transactions.amount}</td>
+                      <td><button className='btn btn-danger' onClick={() => onDeleteProp(transactions.id)}>Delete</button></td>
                     </tr>
                   ))}
                 </tbody>
