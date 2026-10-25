@@ -1,16 +1,48 @@
-# React + Vite
+# Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React app for recording income and expenses, viewing transactions, and checking your balance.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Requirements
 
-## React Compiler
+- [Node.js](https://nodejs.org/) 20.19+ or 22.12+
+- npm (included with Node.js)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Install and start
 
-## Expanding the ESLint configuration
+1. Download and extract this repository, or clone it:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+   ```sh
+   git clone https://github.com/aryangupta-455/expense_tracker.git
+   cd expense_tracker
+   ```
+
+2. Install dependencies:
+
+   ```sh
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```sh
+   npm run dev
+   ```
+
+4. Open the local URL printed in the terminal (usually `http://localhost:5173`).
+
+To create and locally preview a production build, run:
+
+```sh
+npm run build
+npm run preview
+```
+
+To run the linter, use `npm run lint`.
+
+## Data and deployment
+
+Transactions are saved in the browser's local storage on that device and browser. They are not synced between users or devices.
+
+Firebase Hosting configuration is included. Deploying the site is optional and requires the Firebase CLI plus authorization to deploy to the Firebase project configured for this repository. Running the app locally does not require Firebase setup.
